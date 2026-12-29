@@ -1,0 +1,12 @@
+project: savantenvs/drogue-device
+target: rak811-buffer
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/rak811-buffer/testsuite
+
+cmds:
+  - cmd: /mayhem/rak811_buffer
+    libfuzzer: true
+    timeout: 5
+    dictionary: /mayhem/mayhem/rak811-buffer/rak811-buffer.dict

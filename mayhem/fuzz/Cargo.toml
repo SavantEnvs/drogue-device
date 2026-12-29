@@ -1,0 +1,28 @@
+[package]
+name = "drogue-device-mayhem"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Standalone: keep this crate out of upstream's workspace (upstream untouched).
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+# Same versions as upstream's (removed) `lora+rak811` feature: nom 6, moveslice 2.0, heapless 0.7.
+nom = { version = "6", default-features = false }
+moveslice = "2.0"
+heapless = "0.7"
+libfuzzer-sys = "0.4"
+
+[[bin]]
+name = "rak811_buffer"
+path = "fuzz_targets/rak811_buffer.rs"
+test = false
+doc = false
+bench = false
+
+[package.metadata]
+cargo-fuzz = true
